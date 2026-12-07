@@ -77,8 +77,9 @@ export async function POST(request) {
     const sfSid = typeof data.sf_sid === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(data.sf_sid) ? data.sf_sid : '';
     delete data.sf_sid;
 
+    // Only what the visitor typed goes in the lead email (boss, 2026-12-07);
+    // the subject line already says which form it came from.
     const fields = {
-      form_type: formType,
       ...data,
       ...(sfSid ? { sf_sid: sfSid } : {}),
     };
