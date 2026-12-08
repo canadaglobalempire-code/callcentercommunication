@@ -17,6 +17,13 @@ const nextConfig = {
         destination: '/about',
         permanent: true,
       },
+      // Old WordPress URLs Search Console still reports as 404 (2026-12-08).
+      // Category/tag/author archives were post listings; /blog is the live one.
+      // Spam (/2018/04/17/invitation/*) and wp-* files stay 404 on purpose.
+      { source: '/contact-us', destination: '/contact', permanent: true },
+      { source: '/category/:path*', destination: '/blog', permanent: true },
+      { source: '/tag/:path*', destination: '/blog', permanent: true },
+      { source: '/author/:path*', destination: '/blog', permanent: true },
     ];
   },
 };
